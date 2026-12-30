@@ -4,6 +4,11 @@ const ALLOWED = [
   'https://www.echoboomerdesign.com',
   'https://echoboomerdesign.com',
   'https://echo-boomer-design.webflow.io',
+  // The club's own Shopify site, its store address, and Brian's review link (remove after launch)
+  'https://www.neighborsdistanceclub.com',
+  'https://neighborsdistanceclub.com',
+  'https://tuw7qh-10.myshopify.com',
+  'https://8dbls8oel91gqmdg-82225823882.shopifypreview.com',
 ];
 
 export function cors(request: Request): Record<string, string> {
