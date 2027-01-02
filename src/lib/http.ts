@@ -4,16 +4,18 @@ const ALLOWED = [
   'https://www.echoboomerdesign.com',
   'https://echoboomerdesign.com',
   'https://echo-boomer-design.webflow.io',
-  // The club's own Shopify site, its store address, and Brian's review link (remove after launch)
+  // The club's own Shopify site, its and its store address
   'https://www.neighborsdistanceclub.com',
   'https://neighborsdistanceclub.com',
   'https://tuw7qh-10.myshopify.com',
-  'https://8dbls8oel91gqmdg-82225823882.shopifypreview.com',
 ];
+
+// Shopify review links for the club's store only. The first part changes each time a link is made.
+const PREVIEW = /^https:\/\/[a-z0-9]+-82225823882\.shopifypreview\.com$/;
 
 export function cors(request: Request): Record<string, string> {
   const origin = request.headers.get('origin') || '';
-  const ok = ALLOWED.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  const ok = ALLOWED.includes(origin) || PREVIEW.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   const h: Record<string, string> = { Vary: 'Origin' };
   if (ok) {
     h['Access-Control-Allow-Origin'] = origin;
